@@ -1,0 +1,57 @@
+# 灵犀之手 · lingxi-hand
+
+> **设备支持说明｜仅支持 Android 安卓手机（推荐备用机），暂不支持 iOS / iPhone 作为桥接设备。当前构建最低 Android 11（API 30）。**
+
+**主力机是 iPhone 也可以用。** 准备一台支持 Android 11 或更高版本的安卓备用机，接家里的 Wi-Fi 即可。桥接本身不需要 SIM 卡，目标应用若要登录，仍按应用自己的要求操作。可以用家里闲置的旧手机。选二手机时先核对系统版本和是否能启用无障碍服务。
+
+灵犀之手让你在支持自定义插件的 ChatGPT 窗口里，授权助手短时使用自己的安卓手机。云端版已在日常 Chat 通过单机真机验收，覆盖小红书图文、横滑翻图、获授权的互动和跨 App 记笔记。短视频以可见文案为主，动态画面截图目前可能失败。详见[验收记录](ACCEPTANCE.md)。手机与 ChatGPT 都能联网时，方案 A 无需电脑持续开机。
+
+## 方案 A · Render 云端通用版
+
+### 1. 部署自己的 Render 中转
+
+1. 用自己的 GitHub 和 Render 账户打开发行方提供的服务端源码仓库 `<YOUR_BRIDGE_REPO>`。将源码复制到自己管理的仓库。
+2. 在 Render 新建服务。如果源码提供 `render.yaml`，选择 **Blueprint** 并连接该仓库。否则选择 **Web Service**，按对应源码版本的构建说明填写命令。服务名称可用 `<YOUR_RENDER_SERVICE_NAME>`。
+3. 在 Render 的 **Environment** 页面核对下面三项。使用密码管理器生成并分别保存两把凭据。如果 Blueprint 已自动生成凭据，保存它生成的值即可。
+
+   | 环境变量 | 填什么 |
+   | --- | --- |
+   | `PUBLIC_URL` | `<YOUR_RENDER_URL>`，Render 给你的 HTTPS 根地址，末尾不加 `/mcp` |
+   | `DEVICE_KEY` | `<YOUR_DEVICE_SECRET>`，至少 32 字符，稍后填到安卓端 |
+   | `OWNER_PASSWORD` | `<YOUR_OWNER_PASSWORD>`，至少 20 字符，仅用于自己的 Render 授权页 |
+
+4. 部署完成后，在浏览器打开 `<YOUR_RENDER_URL>/health`。能看到健康状态 JSON 就可以继续。如果免费实例刚从休眠恢复，等页面响应后再测手机。
+
+每人部署自己的服务并管理自己的凭据。免费实例可能休眠，免费用量与账户资格以平台为准。需要重启后保留 OAuth 账户时，按服务端版本说明配置自己管理的 PostgreSQL。 [Render 免费服务说明](https://render.com/docs/free)
+
+### 2. 安装安卓桥接端
+
+1. 从 `<YOUR_APK_DOWNLOAD_URL>` 下载发布者提供的签名 APK。安装后，按 App 提示启用它的无障碍服务。
+2. 打开 App 的**连接设置**。服务器根地址填 `<YOUR_RENDER_URL>`，设备密钥填 `<YOUR_DEVICE_SECRET>`。保存。
+3. 首测只勾选小红书等你愿意授权的目标应用。点 App 里的**开始会话**，保持 Wi-Fi 在线。需要结束时，可在手机上停止会话。
+
+### 3. 在 ChatGPT 挂载手机工具
+
+1. 打开 ChatGPT 的插件设置，选择**添加自定义 MCP 服务器**。连接方式选**服务器 URL**，填 `<YOUR_RENDER_URL>/mcp`，身份验证选 **OAuth**。
+2. 通过自己的 Render 授权页连接账户。确认浏览器地址属于 `<YOUR_RENDER_URL>`，按页面提示使用 `<YOUR_OWNER_PASSWORD>`。设备密钥留在手机与 Render 的环境配置中。
+3. 回聊天窗口选中刚添加的手机插件。先发「只查手机状态，先别操作」，确认设备在线、心跳新鲜、会话有效。没有添加入口时，先核对账号和工作区是否支持自定义插件。 [ChatGPT 自定义 MCP 接入说明](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
+
+### 4. 带上操作规范，在 Chat 窗口试玩
+
+打开本仓库的 [通用 SKILL.md](skills/lingxi-hand-operator/SKILL.md)。支持导入 Skill 的环境可导入该文件。普通 Chat 窗口可把正文复制到项目说明或当前对话，再选中已经连好的插件。
+
+首次试用可以说：
+
+> 去玩手机吧。先查手机状态。在线后打开小红书，用文字读屏刷一下列表，再打开一篇图文看一张图。只浏览，完成后告诉我你实际看到了什么。
+
+### 常见卡点
+
+- 健康页还在加载：先等 Render 实例返回健康状态，再查手机。
+- 健康页正常但手机离线：核对 App 的根地址、设备密钥、无障碍权限、Wi-Fi 和会话倒计时。
+- 切屏后提示观察过期：先纯文字读屏，核对前台，用新观察 ID 继续。
+- 短视频：优先读可见字幕或文案，必要时尝试单帧。动态画面截图冲突时继续文字浏览。
+
+## 方案 B · 本机 ADB 极速直连版（Coming Soon）
+
+计划提供本机 ADB 直连配置与验收指南。当前公开教程覆盖方案 A。
+
