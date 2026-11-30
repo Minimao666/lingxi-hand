@@ -6,6 +6,8 @@
 
 灵犀之手让你在支持自定义插件的 ChatGPT 窗口里，授权助手短时使用自己的安卓手机。云端版已在日常 Chat 通过单机真机验收，覆盖小红书图文、横滑翻图、获授权的互动和跨 App 记笔记。短视频以可见文案为主，动态画面截图目前可能失败。详见[验收记录](ACCEPTANCE.md)。手机与 ChatGPT 都能联网时，方案 A 无需电脑持续开机。
 
+[下载签名 APK（构建 40）](https://github.com/Minimao666/lingxi-hand/releases/tag/v0.3.10-build40)。首次使用仍需自己的 Render 桥接和 ChatGPT 插件。
+
 ## 方案 A · Render 云端通用版
 
 ### 1. 部署自己的 Render 中转
@@ -26,7 +28,7 @@
 
 ### 2. 安装安卓桥接端
 
-1. 从 `<YOUR_APK_DOWNLOAD_URL>` 下载发布者提供的签名 APK。安装后，按 App 提示启用它的无障碍服务。
+1. 从 [GitHub Releases](https://github.com/Minimao666/lingxi-hand/releases/tag/v0.3.10-build40) 下载签名 APK。安装后，按 App 提示启用它的无障碍服务。
 2. 打开 App 的**连接设置**。服务器根地址填 `<YOUR_RENDER_URL>`，设备密钥填 `<YOUR_DEVICE_SECRET>`。保存。
 3. 首测只勾选小红书等你愿意授权的目标应用。点 App 里的**开始会话**，保持 Wi-Fi 在线。需要结束时，可在手机上停止会话。
 
