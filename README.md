@@ -12,13 +12,13 @@
 
 ### 1. 部署自己的 Render 中转
 
-1. 用自己的 GitHub 和 Render 账户打开发行方提供的服务端源码仓库 `<YOUR_BRIDGE_REPO>`。将源码复制到自己管理的仓库。
-2. 在 Render 新建服务。如果源码提供 `render.yaml`，选择 **Blueprint** 并连接该仓库。否则选择 **Web Service**，按对应源码版本的构建说明填写命令。服务名称可用 `<YOUR_RENDER_SERVICE_NAME>`。
+1. Fork 本仓库 `lingxi-hand` 到自己的 GitHub 账户。桥接服务端位于 `server/`。
+2. 在 Render 选择 **New → Blueprint**，连接自己的 Fork 并部署根目录的 `render.yaml`。Blueprint 自动生成设备密钥和管理员密码，服务默认使用 Render 分配的 HTTPS 根地址。
 3. 在 Render 的 **Environment** 页面核对下面三项。使用密码管理器生成并分别保存两把凭据。如果 Blueprint 已自动生成凭据，保存它生成的值即可。
 
    | 环境变量 | 填什么 |
    | --- | --- |
-   | `PUBLIC_URL` | `<YOUR_RENDER_URL>`，Render 给你的 HTTPS 根地址，末尾不加 `/mcp` |
+   | `PUBLIC_URL` | `<YOUR_RENDER_URL>`，可选覆盖值，默认使用 Render 分配的 HTTPS 根地址，末尾不加 `/mcp` |
    | `DEVICE_KEY` | `<YOUR_DEVICE_SECRET>`，至少 32 字符，稍后填到安卓端 |
    | `OWNER_PASSWORD` | `<YOUR_OWNER_PASSWORD>`，至少 20 字符，仅用于自己的 Render 授权页 |
 
